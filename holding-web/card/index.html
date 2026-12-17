@@ -34,4 +34,19 @@ nav{gap:min(6vw,28px)}.wa{margin-top:8px}.wa+h2{margin-top:10px}.help{font:15px/
  }
  list.replaceChildren(fragment);
 }catch(_){/* Keep verified static catalog if the homepage is unavailable. */}})();
+</script><script>
+(function () {
+  if (!(/Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Android')) return;
+  document.querySelectorAll('a.save').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (link.nextElementSibling?.classList.contains('android-contact-help')) return;
+      const hint = document.createElement('p');
+      hint.className = 'android-contact-help';
+      hint.setAttribute('role', 'status');
+      hint.style.cssText = 'margin:8px 0 12px;color:#d8c9cc;font:14px/1.45 Arial,sans-serif;text-align:center';
+      link.insertAdjacentElement('afterend', hint);
+      hint.textContent = 'Abre el archivo descargado para añadir el contacto a tu agenda.';
+    });
+  });
+})();
 </script></html>
